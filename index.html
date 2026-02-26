@@ -3,114 +3,248 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pesquisa - Alimentação Escolar</title>
+    <title>Alimentação Escolar - Energia ou Cansaço?</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, sans-serif;
+            font-family: 'Nunito', 'Segoe UI', sans-serif;
         }
         
         body {
-            background: linear-gradient(135deg, #4CAF50, #2196F3);
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             min-height: 100vh;
             padding: 20px;
+            background-attachment: fixed;
         }
         
         .container {
             max-width: 600px;
             margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #e94560, #0f3460, #e94560);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .logo {
+            font-size: 50px;
+            margin-bottom: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
         }
         
         h1 {
-            color: #2E7D32;
-            text-align: center;
-            margin-bottom: 10px;
+            background: linear-gradient(135deg, #e94560, #0f3460);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             font-size: 24px;
+            margin-bottom: 8px;
         }
         
-        .subtitle {
+        .tema-box {
+            background: linear-gradient(135deg, #e94560 0%, #533483 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
             text-align: center;
-            color: #666;
             margin-bottom: 25px;
-            font-size: 14px;
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.3);
+        }
+        
+        .tema-box h2 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .tema-box .pergunta {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .energia { color: #4CAF50; }
+        .cansado { color: #e94560; }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #e94560, #533483);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 5px;
         }
         
         .question {
             margin-bottom: 25px;
-            padding: 15px;
-            background: #f5f5f5;
-            border-radius: 10px;
+            padding: 25px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .question:hover {
+            transform: translateY(-3px);
+        }
+        
+        .question-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .question-number {
+            background: linear-gradient(135deg, #e94560, #533483);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 12px;
+            font-size: 16px;
         }
         
         .question label {
-            display: block;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 10px;
-        }
-        
-        select, input[type="text"] {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
+            font-weight: 700;
+            color: #1a1a2e;
             font-size: 16px;
-            margin-top: 5px;
+            flex: 1;
         }
         
-        select:focus, input:focus {
-            border-color: #4CAF50;
+        input[type="text"], 
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 16px;
+            border: 3px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+        
+        input:focus, textarea:focus {
+            border-color: #e94560;
             outline: none;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(233, 69, 96, 0.1);
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .input-row {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .input-row input {
+            flex: 1;
+        }
+        
+        .input-suffix {
+            font-size: 18px;
+            color: #666;
+            font-weight: 600;
         }
         
         .options {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 12px;
+            margin-top: 10px;
         }
         
         .option {
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 10px;
-            background: white;
-            border-radius: 8px;
+            gap: 15px;
+            padding: 16px;
+            background: linear-gradient(135deg, #f8f9fa, #fff);
+            border-radius: 15px;
             cursor: pointer;
-            transition: background 0.3s;
+            transition: all 0.3s;
+            border: 3px solid transparent;
         }
         
         .option:hover {
-            background: #e8f5e9;
+            background: linear-gradient(135deg, #fff5f5, #fff);
+            border-color: #e94560;
+            transform: translateX(5px);
         }
         
         .option input {
-            width: 20px;
-            height: 20px;
-            accent-color: #4CAF50;
+            width: 22px;
+            height: 22px;
+            accent-color: #e94560;
+        }
+        
+        .option .emoji {
+            font-size: 28px;
+        }
+        
+        .option span:not(.emoji) {
+            flex: 1;
+            font-weight: 500;
+            color: #333;
         }
         
         button {
             width: 100%;
-            padding: 15px;
-            background: #4CAF50;
+            padding: 18px;
+            background: linear-gradient(135deg, #e94560, #533483);
             color: white;
             border: none;
-            border-radius: 10px;
-            font-size: 18px;
+            border-radius: 15px;
+            font-size: 20px;
             font-weight: bold;
             cursor: pointer;
-            transition: background 0.3s;
+            transition: all 0.3s;
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
         
         button:hover {
-            background: #388E3C;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(233, 69, 96, 0.4);
         }
         
         .result {
@@ -118,238 +252,265 @@
             text-align: center;
         }
         
-        .result h2 {
-            color: #2E7D32;
+        .result .success-icon {
+            font-size: 80px;
             margin-bottom: 20px;
+            animation: bounce 1s;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .result h2 {
+            background: linear-gradient(135deg, #e94560, #533483);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 26px;
+            margin-bottom: 25px;
         }
         
         .result-summary {
             text-align: left;
-            background: #e8f5e9;
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 20px;
+            background: linear-gradient(135deg, #f8f9fa, #fff);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
         }
         
         .result-summary p {
-            margin: 10px 0;
-            padding: 8px 0;
-            border-bottom: 1px solid #c8e6c9;
+            margin: 15px 0;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed #e0e0e0;
+            font-size: 15px;
         }
         
         .result-summary strong {
-            color: #2E7D32;
-        }
-        
-        .share-btn {
-            background: #2196F3;
-            margin-top: 10px;
-        }
-        
-        .share-btn:hover {
-            background: #1976D2;
-        }
-        
-        .age-warning {
-            color: #f44336;
+            color: #e94560;
+            display: block;
             font-size: 12px;
-            margin-top: 5px;
-            display: none;
+            text-transform: uppercase;
+            margin-bottom: 5px;
         }
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-group button {
+            flex: 1;
+            font-size: 16px;
+            padding: 14px;
+        }
+        
+        .btn-print {
+            background: linear-gradient(135deg, #2196F3, #0f3460);
+        }
+        
+        .btn-new {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+        }
+        
+        .obrigatorio {
+            color: #e94560;
+            font-size: 13px;
+            margin-top: 8px;
+            display: none;
+            font-weight: 600;
+        }
+        
+        .show { display: block; }
+        
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .decoracao {
+            position: absolute;
+            opacity: 0.1;
+            font-size: 100px;
+            z-index: 0;
+        }
+        
+        .decoracao-1 { top: 10px; right: 10px; }
+        .decoracao-2 { bottom: 10px; left: 10px; }
     </style>
 </head>
 <body>
-    <div class="container" id="form">
-        <h1>🍎 Pesquisa Alimentação Escolar</h1>
-        <p class="subtitle">Sua opinião é muito importante!</p>
+    <div class="container">
+        <div class="decoracao decoracao-1">🍎</div>
+        <div class="decoracao decoracao-2">🍽️</div>
         
-        <div class="question">
-            <label>1. Qual sua idade?</label>
-            <select id="idade">
-                <option value="">Selecione...</option>
-                <option value="12">12 anos</option>
-                <option value="13">13 anos</option>
-                <option value="14">14 anos</option>
-                <option value="15">15 anos</option>
-                <option value="16">16 anos</option>
-                <option value="17">17 anos</option>
-                <option value="18">18 anos</option>
-            </select>
-            <span class="age-warning" id="age-warning">Idade inválida!</span>
+        <header>
+            <div class="logo">📋</div>
+            <h1>Pesquisa Alimentação Escolar</h1>
+        </header>
+        
+        <div class="tema-box">
+            <h2>🤔 Qual é o foco da pesquisa?</h2>
+            <p class="pergunta">
+                <span class="energia">⚡ Você sente que a comida da escola<br>te dá ENERGIA</span><br>
+                <span class="cansado">ou</span><br>
+                <span class="cansado">😴 te deixa CANSADO(A)?</span>
+            </p>
         </div>
         
-        <div class="question">
-            <label>2. Em qual série você estuda?</label>
-            <select id="serie">
-                <option value="">Selecione...</option>
-                <option value="6º ano">6º ano</option>
-                <option value="7º ano">7º ano</option>
-                <option value="8º ano">8º ano</option>
-                <option value="9º ano">9º ano</option>
-                <option value="1ª série EM">1ª série Ensino Médio</option>
-                <option value="2ª série EM">2ª série Ensino Médio</option>
-                <option value="3ª série EM">3ª série Ensino Médio</option>
-            </select>
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
         </div>
         
-        <div class="question">
-            <label>3. Você come a merenda da escola?</label>
-            <div class="options">
-                <label class="option">
-                    <input type="radio" name="come" value="Sempre">
-                    Sempre
-                </label>
-                <label class="option">
-                    <input type="radio" name="come" value="Às vezes">
-                    Às vezes
-                </label>
-                <label class="option">
-                    <input type="radio" name="come" value="Raramente">
-                    Raramente
-                </label>
-                <label class="option">
-                    <input type="radio" name="come" value="Nunca">
-                    Nunca
-                </label>
+        <form id="form">
+            <!-- Pergunta 1: Idade -->
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">1</span>
+                    <label>Qual é a sua idade?</label>
+                </div>
+                <div class="input-row">
+                    <input type="number" id="idade" placeholder="Digite sua idade" min="12" max="18">
+                    <span class="input-suffix">anos</span>
+                </div>
+                <span class="obrigatorio" id="erro-idade">⚠️ Por favor, digite uma idade entre 12 e 18 anos!</span>
+            </div>
+            
+            <!-- Pergunta 2: Série -->
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">2</span>
+                    <label>Qual série/ano você estuda?</label>
+                </div>
+                <input type="text" id="serie" placeholder="Ex: 7º ano, 1ª série do Ensino Médio">
+                <span class="obrigatorio" id="erro-serie">⚠️ Por favor, preencha sua série!</span>
+            </div>
+            
+            <!-- Pergunta 3: Turno -->
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">3</span>
+                    <label>Em qual turno você estuda?</label>
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="turno" value="Manhã">
+                        <span class="emoji">🌅</span>
+                        <span>Manhã</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="turno" value="Tarde">
+                        <span class="emoji">☀️</span>
+                        <span>Tarde</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="turno" value="Noite">
+                        <span class="emoji">🌙</span>
+                        <span>Noite</span>
+                    </label>
+                </div>
+                <span class="obrigatorio" id="erro-turno">⚠️ Por favor, selecione uma opção!</span>
+            </div>
+            
+            <!-- Pergunta 4: Principal -->
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">4</span>
+                    <label>Como você se sente DEPOIS de comer a merenda da escola?</label>
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="sentimento" value="Com muita energia">
+                        <span class="emoji">⚡</span>
+                        <span>Com MUITA energia para estudar!</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="sentimento" value="Um pouco energy">
+                        <span class="emoji">💪</span>
+                        <span>Com um pouco de energia</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="sentimento" value="Um pouco cansado">
+                        <span class="emoji">😐</span>
+                        <span>Um pouco cansado(a)</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="sentimento" value="Muito cansado">
+                        <span class="emoji">😴</span>
+                        <span>Muito cansado(a) / com muito sono</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="sentimento" value="Não notei">
+                        <span class="emoji">🤷</span>
+                        <span>Não notei nenhuma diferença</span>
+                    </label>
+                </div>
+                <span class="obrigatorio" id="erro-sentimento">⚠️ Por favor, selecione uma opção!</span>
+            </div>
+            
+            <!-- Pergunta 5: Texto -->
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">5</span>
+                    <label>O que você mais GOSTA na merenda da escola?</label>
+                </div>
+                <textarea id="gosta" placeholder="Escreva o que você mais gosta de comer na escola..."></textarea>
+            </div>
+            
+            <!-- Pergunta 6: Texto -->
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">6</span>
+                    <label>O que você NÃO gosta na merenda?</label>
+                </div>
+                <textarea id="nao-gosta" placeholder="Escreva o que você não gosta ou mudaria..."></textarea>
+            </div>
+            
+            <!-- Pergunta 7: Texto -->
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">7</span>
+                    <label>Deixe uma sugestão para melhorar a merenda:</label>
+                </div>
+                <textarea id="sugestao" placeholder="Sua sugestão é muito importante!"></textarea>
+            </div>
+            
+            <button type="button" onclick="enviar()">✅ Enviar Respostas</button>
+        </form>
+        
+        <!-- Tela de Resultado -->
+        <div class="result" id="result">
+            <div class="success-icon">🎉</div>
+            <h2>Obrigado pela sua participação!</h2>
+            <p style="color: #666; margin-bottom: 20px;">Aqui está o resumo das suas respostas:</p>
+            
+            <div class="result-summary" id="summary"></div>
+            
+            <p style="color: #999; font-size: 14px; margin-bottom: 15px;">
+                📸 Tire um print desta tela e mostre ao professor!
+            </p>
+            
+            <div class="btn-group">
+                <button class="btn-print" onclick="window.print()">🖨️ Imprimir</button>
+                <button class="btn-new" onclick="novaResposta()">↻ Nova Resposta</button>
             </div>
         </div>
-        
-        <div class="question">
-            <label>4. A alimentação da escola te dá energia para estudar?</label>
-            <div class="options">
-                <label class="option">
-                    <input type="radio" name="energia" value="Sim, sempre">
-                    Sim, sempre
-                </label>
-                <label class="option">
-                    <input type="radio" name="energia" value="Às vezes">
-                    Às vezes
-                </label>
-                <label class="option">
-                    <input type="radio" name="energia" value="Raramente">
-                    Raramente
-                </label>
-                <label class="option">
-                    <input type="radio" name="energia" value="Não, me deixa com sono">
-                    Não, me deixa com sono
-                </label>
-            </div>
-        </div>
-        
-        <div class="question">
-            <label>5. O que você mais gosta na merenda da escola?</label>
-            <select id="gosta">
-                <option value="">Selecione...</option>
-                <option value="Arroz e feijão">Arroz e feijão</option>
-                <option value="Sanduíche">Sanduíche</option>
-                <option value="Suco">Suco</option>
-                <option value="Fruta">Fruta</option>
-                <option value="Macarrão">Macarrão</option>
-                <option value="Não gosto de nada">Não gosto de nada</option>
-            </select>
-        </div>
-        
-        <div class="question">
-            <label>6. O que você mudaria na merenda da escola?</label>
-            <select id="muda">
-                <option value="">Selecione...</option>
-                <option value="Mais variedade">Mais variedade</option>
-                <option value="Mais frutas">Mais frutas</option>
-                <option value="Menos gordura">Menos gordura</option>
-                <option value="Melhor sabor">Melhor sabor</option>
-                <option value="Está bom assim">Está bom assim</option>
-                <option value="Outro">Outro</option>
-            </select>
-        </div>
-        
-        <div class="question">
-            <label>7. Deixe uma sugestão (opcional):</label>
-            <input type="text" id="sugestao" placeholder="Sua sugestão...">
-        </div>
-        
-        <button onclick="enviar()">Enviar Respostas ✅</button>
-    </div>
-    
-    <div class="container result" id="result">
-        <h2>🎉 Obrigado pela sua participação!</h2>
-        <div class="result-summary" id="summary"></div>
-        <p style="text-align: center; color: #666; margin-bottom: 15px;">
-            Tire um print desta tela e envie ao professor!
-        </p>
-        <button class="share-btn" onclick="tirarPrint()">📸 Tirar Print</button>
-        <br><br>
-        <button onclick="novaResposta()" style="background: #ff9800;">↩️ Nova Resposta</button>
     </div>
     
     <script>
+        // Atualizar barra de progresso
+        function atualizarProgresso(percentual) {
+            document.getElementById('progress').style.width = percentual + '%';
+        }
+        
+        // Validação e envio
         function enviar() {
-            // Validar idade
-            const idade = document.getElementById('idade').value;
-            if (!idade || idade < 12 || idade > 18) {
-                document.getElementById('age-warning').style.display = 'block';
-                return;
-            }
-            document.getElementById('age-warning').style.display = 'none';
-            
-            // Validar série
-            const serie = document.getElementById('serie').value;
-            if (!serie) {
-                alert('Por favor, selecione sua série!');
-                return;
-            }
-            
-            // Validar radio buttons
-            const come = document.querySelector('input[name="come"]:checked');
-            const energia = document.querySelector('input[name="energia"]:checked');
-            
-            if (!come || !energia) {
-                alert('Por favor, responda todas as perguntas obrigatórias!');
-                return;
-            }
-            
-            // Coletar respostas
-            const respostas = {
-                'Idade': idade + ' anos',
-                'Série': serie,
-                'Come a merenda': come.value,
-                'Energia para estudar': energia.value,
-                'O que mais gosta': document.getElementById('gosta').value || 'Não respondeu',
-                'O que mudaria': document.getElementById('muda').value || 'Não respondeu',
-                'Sugestão': document.getElementById('sugestao').value || 'Nenhuma'
-            };
-            
-            // Mostrar resumo
-            let summaryHTML = '';
-            for (let [pergunta, resposta] of Object.entries(respostas)) {
-                summaryHTML += `<p><strong>${pergunta}:</strong> ${resposta}</p>`;
-            }
-            
-            document.getElementById('summary').innerHTML = summaryHTML;
-            
-            // Trocar de tela
-            document.getElementById('form').style.display = 'none';
-            document.getElementById('result').style.display = 'block';
-            
-            // Salvar no localStorage (para você verificar depois)
-            let dados = JSON.parse(localStorage.getItem('pesquisaAlimentacao') || '[]');
-            dados.push(respostas);
-            localStorage.setItem('pesquisaAlimentacao', JSON.stringify(dados));
-        }
-        
-        function novaResposta() {
-            document.getElementById('form').style.display = 'block';
-            document.getElementById('result').style.display = 'none';
-            document.getElementById('idade').value = '';
-            document.getElementById('serie').value = '';
-            document.getElementById('gosta').value = '';
-            document.getElementById('muda').value = '';
-            document.getElementById('sugestao').value = '';
-            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
-        }
-        
-        function tirarPrint() {
-            window.print();
-        }
-    </script>
-</body>
-</html>
+            let
