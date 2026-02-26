@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisa - Alimentação Escolar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #4CAF50, #2196F3);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            color: #2E7D32;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 10px;
+        }
+        
+        .question label {
+            display: block;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        select, input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-top: 5px;
+        }
+        
+        select:focus, input:focus {
+            border-color: #4CAF50;
+            outline: none;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .option:hover {
+            background: #e8f5e9;
+        }
+        
+        .option input {
+            width: 20px;
+            height: 20px;
+            accent-color: #4CAF50;
+        }
+        
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #388E3C;
+        }
+        
+        .result {
+            display: none;
+            text-align: center;
+        }
+        
+        .result h2 {
+            color: #2E7D32;
+            margin-bottom: 20px;
+        }
+        
+        .result-summary {
+            text-align: left;
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .result-summary p {
+            margin: 10px 0;
+            padding: 8px 0;
+            border-bottom: 1px solid #c8e6c9;
+        }
+        
+        .result-summary strong {
+            color: #2E7D32;
+        }
+        
+        .share-btn {
+            background: #2196F3;
+            margin-top: 10px;
+        }
+        
+        .share-btn:hover {
+            background: #1976D2;
+        }
+        
+        .age-warning {
+            color: #f44336;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="form">
+        <h1>🍎 Pesquisa Alimentação Escolar</h1>
+        <p class="subtitle">Sua opinião é muito importante!</p>
+        
+        <div class="question">
+            <label>1. Qual sua idade?</label>
+            <select id="idade">
+                <option value="">Selecione...</option>
+                <option value="12">12 anos</option>
+                <option value="13">13 anos</option>
+                <option value="14">14 anos</option>
+                <option value="15">15 anos</option>
+                <option value="16">16 anos</option>
+                <option value="17">17 anos</option>
+                <option value="18">18 anos</option>
+            </select>
+            <span class="age-warning" id="age-warning">Idade inválida!</span>
+        </div>
+        
+        <div class="question">
+            <label>2. Em qual série você estuda?</label>
+            <select id="serie">
+                <option value="">Selecione...</option>
+                <option value="6º ano">6º ano</option>
+                <option value="7º ano">7º ano</option>
+                <option value="8º ano">8º ano</option>
+                <option value="9º ano">9º ano</option>
+                <option value="1ª série EM">1ª série Ensino Médio</option>
+                <option value="2ª série EM">2ª série Ensino Médio</option>
+                <option value="3ª série EM">3ª série Ensino Médio</option>
+            </select>
+        </div>
+        
+        <div class="question">
+            <label>3. Você come a merenda da escola?</label>
+            <div class="options">
+                <label class="option">
+                    <input type="radio" name="come" value="Sempre">
+                    Sempre
+                </label>
+                <label class="option">
+                    <input type="radio" name="come" value="Às vezes">
+                    Às vezes
+                </label>
+                <label class="option">
+                    <input type="radio" name="come" value="Raramente">
+                    Raramente
+                </label>
+                <label class="option">
+                    <input type="radio" name="come" value="Nunca">
+                    Nunca
+                </label>
+            </div>
+        </div>
+        
+        <div class="question">
+            <label>4. A alimentação da escola te dá energia para estudar?</label>
+            <div class="options">
+                <label class="option">
+                    <input type="radio" name="energia" value="Sim, sempre">
+                    Sim, sempre
+                </label>
+                <label class="option">
+                    <input type="radio" name="energia" value="Às vezes">
+                    Às vezes
+                </label>
+                <label class="option">
+                    <input type="radio" name="energia" value="Raramente">
+                    Raramente
+                </label>
+                <label class="option">
+                    <input type="radio" name="energia" value="Não, me deixa com sono">
+                    Não, me deixa com sono
+                </label>
+            </div>
+        </div>
+        
+        <div class="question">
+            <label>5. O que você mais gosta na merenda da escola?</label>
+            <select id="gosta">
+                <option value="">Selecione...</option>
+                <option value="Arroz e feijão">Arroz e feijão</option>
+                <option value="Sanduíche">Sanduíche</option>
+                <option value="Suco">Suco</option>
+                <option value="Fruta">Fruta</option>
+                <option value="Macarrão">Macarrão</option>
+                <option value="Não gosto de nada">Não gosto de nada</option>
+            </select>
+        </div>
+        
+        <div class="question">
+            <label>6. O que você mudaria na merenda da escola?</label>
+            <select id="muda">
+                <option value="">Selecione...</option>
+                <option value="Mais variedade">Mais variedade</option>
+                <option value="Mais frutas">Mais frutas</option>
+                <option value="Menos gordura">Menos gordura</option>
+                <option value="Melhor sabor">Melhor sabor</option>
+                <option value="Está bom assim">Está bom assim</option>
+                <option value="Outro">Outro</option>
+            </select>
+        </div>
+        
+        <div class="question">
+            <label>7. Deixe uma sugestão (opcional):</label>
+            <input type="text" id="sugestao" placeholder="Sua sugestão...">
+        </div>
+        
+        <button onclick="enviar()">Enviar Respostas ✅</button>
+    </div>
+    
+    <div class="container result" id="result">
+        <h2>🎉 Obrigado pela sua participação!</h2>
+        <div class="result-summary" id="summary"></div>
+        <p style="text-align: center; color: #666; margin-bottom: 15px;">
+            Tire um print desta tela e envie ao professor!
+        </p>
+        <button class="share-btn" onclick="tirarPrint()">📸 Tirar Print</button>
+        <br><br>
+        <button onclick="novaResposta()" style="background: #ff9800;">↩️ Nova Resposta</button>
+    </div>
+    
+    <script>
+        function enviar() {
+            // Validar idade
+            const idade = document.getElementById('idade').value;
+            if (!idade || idade < 12 || idade > 18) {
+                document.getElementById('age-warning').style.display = 'block';
+                return;
+            }
+            document.getElementById('age-warning').style.display = 'none';
+            
+            // Validar série
+            const serie = document.getElementById('serie').value;
+            if (!serie) {
+                alert('Por favor, selecione sua série!');
+                return;
+            }
+            
+            // Validar radio buttons
+            const come = document.querySelector('input[name="come"]:checked');
+            const energia = document.querySelector('input[name="energia"]:checked');
+            
+            if (!come || !energia) {
+                alert('Por favor, responda todas as perguntas obrigatórias!');
+                return;
+            }
+            
+            // Coletar respostas
+            const respostas = {
+                'Idade': idade + ' anos',
+                'Série': serie,
+                'Come a merenda': come.value,
+                'Energia para estudar': energia.value,
+                'O que mais gosta': document.getElementById('gosta').value || 'Não respondeu',
+                'O que mudaria': document.getElementById('muda').value || 'Não respondeu',
+                'Sugestão': document.getElementById('sugestao').value || 'Nenhuma'
+            };
+            
+            // Mostrar resumo
+            let summaryHTML = '';
+            for (let [pergunta, resposta] of Object.entries(respostas)) {
+                summaryHTML += `<p><strong>${pergunta}:</strong> ${resposta}</p>`;
+            }
+            
+            document.getElementById('summary').innerHTML = summaryHTML;
+            
+            // Trocar de tela
+            document.getElementById('form').style.display = 'none';
+            document.getElementById('result').style.display = 'block';
+            
+            // Salvar no localStorage (para você verificar depois)
+            let dados = JSON.parse(localStorage.getItem('pesquisaAlimentacao') || '[]');
+            dados.push(respostas);
+            localStorage.setItem('pesquisaAlimentacao', JSON.stringify(dados));
+        }
+        
+        function novaResposta() {
+            document.getElementById('form').style.display = 'block';
+            document.getElementById('result').style.display = 'none';
+            document.getElementById('idade').value = '';
+            document.getElementById('serie').value = '';
+            document.getElementById('gosta').value = '';
+            document.getElementById('muda').value = '';
+            document.getElementById('sugestao').value = '';
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+        }
+        
+        function tirarPrint() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
